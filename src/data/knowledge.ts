@@ -21,10 +21,8 @@ export type Work = {
   tag: string;
   text: string;
   color: string;
-  /** 有官方影片的作品：以影片縮圖呈現，點擊可原地播放 */
-  video?: { id: string; label: string; channel: string };
-  /** 沒有影片的作品：改用自繪示意圖 */
-  art?: 'bat';
+  /** 以官方影片縮圖呈現，點擊可原地播放 */
+  video: { id: string; label: string; channel: string };
   /** 「你也來試試」：對應下方教學作品的 id */
   tryProject: { id: string; text: string };
 };
@@ -37,14 +35,6 @@ export const works: Work[] = [
     color: 'bg-mustard',
     video: { id: 'RTlEkmqmpA4', label: '《紙人展－房間》作品片段', channel: '張徐展 ZHANG XU zhan' },
     tryProject: { id: 'house', text: '做一間自己的紙糊小屋，把「家」的記憶糊進去。' },
-  },
-  {
-    title: '《自卑的蝙蝠》',
-    tag: '偶動畫',
-    text: '家中訂單減少，閒置吊掛的紙紮品看起來像倒掛的蝙蝠，成為這部作品的靈感。',
-    color: 'bg-pink',
-    art: 'bat',
-    tryProject: { id: 'mouse', text: '用同樣的鋁線骨架＋報紙做法，把翅膀彎好、倒掛起來，就是一隻小蝙蝠。' },
   },
   {
     title: '《Si So Mi》',
