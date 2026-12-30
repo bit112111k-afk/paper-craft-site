@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>糊紙小宇宙｜認識糊紙藝術與張徐展，動手做紙糊小作品</title>
+    <meta name="description" content="從百年糊紙老店走進美術館：認識臺灣糊紙工藝與藝術家張徐展，搭配 YouTube 影片，再跟著步驟做出你的第一件紙糊小作品。" />
+    <meta property="og:title" content="糊紙小宇宙｜糊紙藝術 × 張徐展 × 美勞教學" />
+    <meta property="og:description" content="認識臺灣糊紙工藝與藝術家張徐展，並動手做四件紙糊小作品。" />
+    <meta property="og:type" content="website" />
+    <!--
+      Runtime error display. Keep it the first script in <head>: it runs
+      before everything else, so it also catches errors thrown while modules
+      load. Paints a visible error block instead
+      of a blank page and reports the error to the Kuse workspace.
+    -->
+    <script>
+      (function () {
+        function report(msg, stack) {
+          try {
+            var el = document.createElement('pre');
+            el.style.cssText =
+              'margin:24px;padding:16px;border:1px solid #fca5a5;' +
+              'background:#fef2f2;border-radius:8px;color:#7f1d1d;' +
+              'font:13px/1.5 ui-monospace,monospace;white-space:pre-wrap;' +
+              'word-break:break-word;';
+            el.textContent =
+              '⚠️ Site failed to load.\n\n' +
+              (msg || 'unknown error') +
+              (stack ? '\n\n' + stack : '');
+            el.setAttribute('data-kuse-runtime-error', '1');
+            (document.body || document.documentElement).appendChild(el);
+          } catch (_) {}
+          try {
+            window.parent.postMessage(
+              {
+                type: 'kuse-site:runtime-error',
+                message: String(msg || 'unknown error'),
+                stack: stack ? String(stack) : '',
+              },
+              '*'
+            );
+          } catch (_) {}
+        }
+        window.addEventListener('error', function (e) {
+          report(e.message, e.error && e.error.stack);
+        });
+        window.addEventListener('unhandledrejection', function (e) {
+          report(
+            'UnhandledRejection: ' + (e.reason && (e.reason.message || e.reason)),
+            e.reason && e.reason.stack
+          );
+        });
+      })();
+    </script>
+      <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;900&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
