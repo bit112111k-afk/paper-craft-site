@@ -40,24 +40,24 @@ export function Quiz() {
   if (done) {
     const msg = score === questions.length ? '滿分！你已經是糊紙小專家了 🏆' : score >= 4 ? '很厲害！再看看影片，下次挑戰滿分。' : '沒關係，回到上面的介紹與影片，再來一次吧！';
     return (
-      <div className="paper-card mx-auto max-w-xl p-8 text-center">
-        <p className="font-serif-tc text-6xl font-black text-vermilion">{score}<span className="text-3xl text-ink">/{questions.length}</span></p>
+      <div className="mx-auto max-w-xl py-6 text-center">
+        <p className="font-display text-8xl text-vermilion">{score}<span className="text-4xl text-ink-soft">/{questions.length}</span></p>
         <p className="mt-3 text-lg font-bold" role="status">{msg}</p>
-        <button type="button" onClick={restart} className="mt-6 cursor-pointer border-[1.5px] border-ink bg-vermilion px-7 py-3 font-bold text-white shadow-[4px_4px_0_#2b2117]">再玩一次</button>
+        <button type="button" onClick={restart} className="btn btn-primary mt-8">再玩一次</button>
       </div>
     );
   }
 
   return (
     <div className="mx-auto max-w-2xl">
-      <div className="flex items-center justify-between text-sm font-bold">
+      <div className="num flex items-center justify-between">
         <span>第 {i + 1} / {questions.length} 題</span>
         <span>目前 {score} 分</span>
       </div>
-      <div className="mt-2 h-2 border-[1.5px] border-ink bg-paper" aria-hidden="true">
-        <div className="h-full bg-mustard transition-all" style={{ width: (i / questions.length) * 100 + '%' }} />
+      <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-line" aria-hidden="true">
+        <div className="h-full rounded-full bg-vermilion transition-all" style={{ width: (i / questions.length) * 100 + '%' }} />
       </div>
-      <h4 className="font-serif-tc mt-6 text-2xl font-black leading-snug">{q.q}</h4>
+      <h4 className="mt-8 text-2xl font-bold leading-snug tracking-tight">{q.q}</h4>
       <ul className="mt-5 space-y-3">
         {q.options.map((o, k) => {
           const show = sel !== null;
@@ -65,15 +65,10 @@ export function Quiz() {
           const wrong = show && k === sel && k !== q.answer;
           return (
             <li key={o}>
-              <button
-                type="button"
-                disabled={show}
-                onClick={() => choose(k)}
-                className={'flex w-full cursor-pointer items-center gap-3 border-[1.5px] p-4 text-left font-medium transition disabled:cursor-default ' + (right ? 'border-jade bg-jade/15' : wrong ? 'border-vermilion bg-vermilion/10' : 'border-ink bg-paper enabled:hover:-translate-y-0.5 enabled:hover:shadow-[3px_3px_0_#2b2117]')}
-              >
-                <span className="grid h-8 w-8 shrink-0 place-items-center border-[1.5px] border-ink bg-mustard text-sm font-bold">{'ABCD'[k]}</span>
+              <button type="button" disabled={show} onClick={() => choose(k)} data-state={right ? 'ok' : wrong ? 'bad' : undefined} className="tile flex w-full items-center gap-3 p-4 font-medium">
+                <span className="num grid h-8 w-8 shrink-0 place-items-center rounded-full border border-line-strong !text-ink">{'ABCD'[k]}</span>
                 <span>{o}</span>
-                {right && <span className="ml-auto text-jade" aria-hidden="true">✔</span>}
+                {right && <span className="ml-auto text-[#1f9d6b]" aria-hidden="true">✔</span>}
                 {wrong && <span className="ml-auto text-vermilion" aria-hidden="true">✘</span>}
               </button>
             </li>
@@ -85,7 +80,7 @@ export function Quiz() {
           <>
             <p className="font-bold">{sel === q.answer ? '答對了！' : '再想想～正確答案是 ' + 'ABCD'[q.answer] + '。'}</p>
             <p className="mt-1 text-ink-soft">{q.why}</p>
-            <button type="button" onClick={next} className="mt-4 cursor-pointer border-[1.5px] border-ink bg-vermilion px-6 py-2.5 font-bold text-white shadow-[3px_3px_0_#2b2117]">
+            <button type="button" onClick={next} className="btn btn-primary mt-5">
               {i + 1 >= questions.length ? '看結果' : '下一題'}
             </button>
           </>

@@ -20,7 +20,6 @@ export type Work = {
   title: string;
   tag: string;
   text: string;
-  color: string;
   /** 以官方影片縮圖呈現，點擊可原地播放 */
   video: { id: string; label: string; channel: string };
   /** 「你也來試試」：對應下方教學作品的 id */
@@ -32,7 +31,6 @@ export const works: Work[] = [
     title: '《房間》',
     tag: '偶動畫・空間裝置',
     text: '「紙人展」系列中的三頻道定格偶動畫空間裝置，源自他對家中紙紮與成長記憶的凝視。',
-    color: 'bg-mustard',
     video: { id: 'RTlEkmqmpA4', label: '《紙人展－房間》作品片段', channel: '張徐展 ZHANG XU zhan' },
     tryProject: { id: 'house', text: '做一間自己的紙糊小屋，把「家」的記憶糊進去。' },
   },
@@ -40,7 +38,6 @@ export const works: Work[] = [
     title: '《Si So Mi》',
     tag: '偶動畫',
     text: '靈感來自市場裡一隻被壓扁的老鼠。他想像牠不知自己怎麼離開世界，於是為牠編了一支送葬舞。偶以鋁線骨架、舊報紙與漿糊製成。',
-    color: 'bg-jade text-white',
     video: { id: 'lba7PJpJ6HI', label: '2018 台北電影節入選動畫片', channel: '台北電影節 Taipei Film Festival' },
     tryProject: { id: 'mouse', text: '照著他的做法，用鋁線、舊報紙和漿糊做一隻會跳舞的小老鼠。' },
   },
@@ -48,7 +45,6 @@ export const works: Work[] = [
     title: '《熱帶複眼》',
     tag: '單頻道錄像動畫・2020–2022',
     text: '受臺灣藝陣扮裝啟發，改編東南亞民間故事「鼠鹿過河」。獲第 59 屆金馬獎最佳動畫短片。',
-    color: 'bg-vermilion text-white',
     video: { id: 'rbWkZ38a5OI', label: '《熱帶複眼》預告片', channel: '張徐展 ZHANG XU zhan' },
     tryProject: { id: 'mask', text: '學藝陣的動物扮裝，用氣球和報紙糊一顆誇張可愛的動物頭。' },
   },

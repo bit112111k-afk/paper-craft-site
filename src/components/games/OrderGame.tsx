@@ -47,21 +47,16 @@ export function OrderGame() {
 
   return (
     <div>
-      <p className="text-ink-soft">把下面的工序卡片，依「第一步 → 最後一步」的順序點進右邊的格子。點已放入的格子可以拿回來。</p>
-      <div className="mt-6 grid gap-8 lg:grid-cols-2">
+      <p className="text-ink-soft">把左邊的工序卡片，依「第一步 → 最後一步」的順序點進右邊的格子。點已放入的格子可以拿回來。</p>
+      <div className="mt-8 grid gap-10 lg:grid-cols-2">
         <div>
-          <h4 className="font-serif-tc text-lg font-black">工序卡片</h4>
+          <h4 className="num">工序卡片</h4>
           <ul className="mt-3 space-y-3">
             {deck.map((i) => {
               const used = picked.includes(i);
               return (
                 <li key={i}>
-                  <button
-                    type="button"
-                    disabled={used || won}
-                    onClick={() => pick(i)}
-                    className={'w-full cursor-pointer border-[1.5px] border-ink p-4 text-left transition ' + (used ? 'bg-paper-deep opacity-40' : 'bg-paper shadow-[3px_3px_0_#2b2117] hover:-translate-y-0.5')}
-                  >
+                  <button type="button" disabled={used || won} onClick={() => pick(i)} data-state={used ? 'used' : undefined} className="tile w-full p-4">
                     <span className="font-bold">{craftSteps[i].name}</span>
                     <span className="mt-1 block text-sm text-ink-soft">{craftSteps[i].text}</span>
                   </button>
@@ -71,27 +66,25 @@ export function OrderGame() {
           </ul>
         </div>
         <div>
-          <h4 className="font-serif-tc text-lg font-black">你的順序</h4>
+          <h4 className="num">你的順序</h4>
           <ol className="mt-3 space-y-3">
             {Array.from({ length: n }, (_, slot) => {
               const v = picked[slot];
               const filled = v !== undefined;
-              const state = checked && filled ? (v === slot ? 'ok' : 'bad') : 'none';
+              const state = checked && filled ? (v === slot ? 'ok' : 'bad') : filled ? undefined : 'empty';
               return (
                 <li key={slot}>
                   <button
                     type="button"
                     disabled={!filled || won}
                     onClick={() => unpick(slot)}
+                    data-state={state}
                     aria-label={filled ? '第 ' + (slot + 1) + ' 步：' + craftSteps[v].name + '（點擊取回）' : '第 ' + (slot + 1) + ' 步：空格'}
-                    className={
-                      'flex min-h-16 w-full items-center gap-4 border-[1.5px] p-3 text-left transition ' +
-                      (state === 'ok' ? 'border-jade bg-jade/15' : state === 'bad' ? 'border-vermilion bg-vermilion/10' : filled ? 'cursor-pointer border-ink bg-paper' : 'border-dashed border-ink/50 bg-transparent')
-                    }
+                    className="tile flex min-h-16 w-full items-center gap-4 p-3"
                   >
-                    <span className="grid h-9 w-9 shrink-0 place-items-center border-[1.5px] border-ink bg-mustard font-serif-tc text-lg font-black">{slot + 1}</span>
+                    <span className="num grid h-9 w-9 shrink-0 place-items-center rounded-full border border-line-strong !text-ink">{slot + 1}</span>
                     <span className="font-bold">{filled ? craftSteps[v].name : <span className="font-normal text-ink-soft">放這裡…</span>}</span>
-                    {state === 'ok' && <span className="ml-auto text-jade" aria-hidden="true">✔</span>}
+                    {state === 'ok' && <span className="ml-auto text-[#1f9d6b]" aria-hidden="true">✔</span>}
                     {state === 'bad' && <span className="ml-auto text-vermilion" aria-hidden="true">✘</span>}
                   </button>
                 </li>
@@ -99,22 +92,13 @@ export function OrderGame() {
             })}
           </ol>
 
-          <div className="mt-5 flex flex-wrap items-center gap-3">
-            <button
-              type="button"
-              disabled={!full || won}
-              onClick={check}
-              className="cursor-pointer border-[1.5px] border-ink bg-vermilion px-6 py-2.5 font-bold text-white shadow-[3px_3px_0_#2b2117] transition enabled:hover:translate-x-0.5 enabled:hover:translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-40"
-            >
-              檢查答案
-            </button>
-            <button type="button" onClick={restart} className="cursor-pointer border-[1.5px] border-ink bg-paper px-6 py-2.5 font-bold shadow-[3px_3px_0_#2b2117]">
-              重新洗牌
-            </button>
+          <div className="mt-6 flex flex-wrap items-center gap-3">
+            <button type="button" disabled={!full || won} onClick={check} className="btn btn-primary">檢查答案</button>
+            <button type="button" onClick={restart} className="btn btn-ghost">重新洗牌</button>
             <span className="text-sm text-ink-soft">已嘗試 {tries} 次</span>
           </div>
 
-          <p className="mt-4 min-h-7 font-bold" role="status" aria-live="polite">
+          <p className="mt-5 min-h-7 font-semibold" role="status" aria-live="polite">
             {won
               ? '🎉 全部答對！' + (tries === 1 ? '一次就成功，你是糊紙小達人！' : '你只花了 ' + tries + ' 次就找到正確順序。')
               : checked

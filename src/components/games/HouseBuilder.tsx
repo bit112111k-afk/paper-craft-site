@@ -1,10 +1,10 @@
 import { useRef, useState } from 'react';
 
 const walls = [
-  { c: '#f4cf72', n: '芒果黃' }, { c: '#f6b8c8', n: '櫻花粉' }, { c: '#bfe3d4', n: '薄荷綠' }, { c: '#c9d8ef', n: '天空藍' }, { c: '#fffaf0', n: '宣紙白' },
+  { c: '#ffffff', n: '宣紙白' }, { c: '#f4cf72', n: '芒果黃' }, { c: '#f6b8c8', n: '櫻花粉' }, { c: '#bfe3d4', n: '薄荷綠' }, { c: '#c9d8ef', n: '天空藍' },
 ];
 const roofs = [
-  { c: '#d6402b', n: '朱紅' }, { c: '#1f3a5f', n: '靛藍' }, { c: '#2f8a73', n: '翡翠綠' }, { c: '#a15b9b', n: '紫藤' }, { c: '#eaa92f', n: '金黃' },
+  { c: '#e5432d', n: '朱紅' }, { c: '#141412', n: '墨黑' }, { c: '#1f3a5f', n: '靛藍' }, { c: '#2f8a73', n: '翡翠綠' }, { c: '#eaa92f', n: '金黃' },
 ];
 const doors = roofs;
 const windows = [
@@ -15,7 +15,7 @@ const MAX_PASTE = 5;
 function Swatches({ label, items, value, onChange }: { label: string; items: { c: string; n: string }[]; value: string; onChange: (c: string) => void }) {
   return (
     <fieldset>
-      <legend className="text-sm font-bold">{label}</legend>
+      <legend className="num">{label}</legend>
       <div className="mt-2 flex flex-wrap gap-2">
         {items.map((it) => (
           <button
@@ -25,7 +25,7 @@ function Swatches({ label, items, value, onChange }: { label: string; items: { c
             aria-pressed={value === it.c}
             onClick={() => onChange(it.c)}
             style={{ backgroundColor: it.c }}
-            className={'h-9 w-9 cursor-pointer border-[1.5px] border-ink transition ' + (value === it.c ? 'scale-110 shadow-[3px_3px_0_#2b2117] ring-2 ring-indigo ring-offset-2 ring-offset-paper' : 'hover:scale-105')}
+            className={'h-9 w-9 cursor-pointer rounded-full border border-line-strong transition ' + (value === it.c ? 'scale-110 ring-2 ring-ink ring-offset-2 ring-offset-white' : 'hover:scale-105')}
           />
         ))}
       </div>
@@ -42,7 +42,7 @@ export function HouseBuilder() {
   const [win, setWin] = useState(windows[0].c);
   const svgRef = useRef<SVGSVGElement>(null);
 
-  const bamboo = '#a97b2f';
+  const bamboo = '#141412';
   const paperOpacity = stage >= 3 ? 1 : pasted / MAX_PASTE;
   const painted = stage >= 3;
 
@@ -70,7 +70,7 @@ export function HouseBuilder() {
       canvas.height = 800;
       const ctx = canvas.getContext('2d');
       if (!ctx) return;
-      ctx.fillStyle = '#f7f0e1';
+      ctx.fillStyle = '#fafaf7';
       ctx.fillRect(0, 0, 800, 800);
       ctx.drawImage(img, 0, 0, 800, 800);
       canvas.toBlob((blob) => {
@@ -87,19 +87,19 @@ export function HouseBuilder() {
 
   return (
     <div className="grid items-center gap-8 md:grid-cols-[1fr_1.1fr]">
-      <div className="paper-card mx-auto w-full max-w-sm p-4">
+      <div className="card mx-auto w-full max-w-sm bg-paper p-6">
         <svg ref={svgRef} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" className="w-full" role="img" aria-label="你正在製作的紙糊小屋">
           <defs>
             <pattern id="hb-news" width="8" height="6" patternUnits="userSpaceOnUse">
-              <rect width="8" height="6" fill="#efe5cc" />
-              <line x1="0" y1="2" x2="6" y2="2" stroke="#8a7a60" strokeWidth="0.9" opacity="0.55" />
-              <line x1="0" y1="4.6" x2="7" y2="4.6" stroke="#8a7a60" strokeWidth="0.9" opacity="0.45" />
+              <rect width="8" height="6" fill="#ebe8df" />
+              <line x1="0" y1="2" x2="6" y2="2" stroke="#141412" strokeWidth="0.8" opacity="0.2" />
+              <line x1="0" y1="4.6" x2="7" y2="4.6" stroke="#141412" strokeWidth="0.8" opacity="0.15" />
             </pattern>
           </defs>
           {/* 牆 */}
-          <rect x="45" y="92" width="110" height="78" fill={painted ? wall : 'url(#hb-news)'} fillOpacity={paperOpacity} stroke={bamboo} strokeWidth="3.5" strokeLinejoin="round" />
+          <rect x="45" y="92" width="110" height="78" fill={painted ? wall : 'url(#hb-news)'} fillOpacity={paperOpacity} stroke={bamboo} strokeWidth="2.4" strokeLinejoin="round" />
           {/* 屋頂 */}
-          <polygon points="26,96 100,40 174,96" fill={painted ? roof : 'url(#hb-news)'} fillOpacity={paperOpacity} stroke={bamboo} strokeWidth="3.5" strokeLinejoin="round" />
+          <polygon points="26,96 100,40 174,96" fill={painted ? roof : 'url(#hb-news)'} fillOpacity={paperOpacity} stroke={bamboo} strokeWidth="2.4" strokeLinejoin="round" />
           {painted && [0, 1, 2].map((i) => <path key={i} d={'M' + (48 + i * 6) + ' ' + (88 - i * 14) + ' H' + (152 - i * 6)} stroke="#fff" strokeWidth="1.6" opacity="0.55" strokeDasharray="6 5" />)}
           {/* 門窗 */}
           <rect x="88" y="124" width="26" height="46" fill={painted ? door : 'none'} stroke={bamboo} strokeWidth="3" />
@@ -114,7 +114,7 @@ export function HouseBuilder() {
             </g>
           )}
           {stage < 3 && [[45, 92], [155, 92], [45, 170], [155, 170], [100, 40], [26, 96], [174, 96]].map(([x, y]) => (
-            <circle key={x + '-' + y} cx={x} cy={y} r="4" fill="#fffaf0" stroke={bamboo} strokeWidth="2.5" />
+            <circle key={x + '-' + y} cx={x} cy={y} r="4" fill="#fafaf7" stroke={bamboo} strokeWidth="2" />
           ))}
           {stage === 4 && <text x="100" y="192" textAnchor="middle" fontSize="11" fill="#2b2117">我的紙糊小屋</text>}
         </svg>
@@ -123,7 +123,7 @@ export function HouseBuilder() {
       <div>
         <ol className="flex flex-wrap gap-2" aria-label="製作進度">
           {titles.map((t, i) => (
-            <li key={t} aria-current={stage === i + 1 ? 'step' : undefined} className={'border-[1.5px] border-ink px-3 py-1 text-sm font-bold ' + (stage === i + 1 ? 'bg-ink text-paper' : stage > i + 1 ? 'bg-mustard' : 'bg-paper text-ink-soft')}>
+            <li key={t} aria-current={stage === i + 1 ? 'step' : undefined} className={'rounded-full border px-3 py-1 text-sm font-medium ' + (stage === i + 1 ? 'border-ink bg-ink text-white' : stage > i + 1 ? 'border-line-strong bg-paper-deep' : 'border-line text-ink-soft')}>
               {t}
             </li>
           ))}
@@ -136,12 +136,12 @@ export function HouseBuilder() {
               type="button"
               disabled={pasted >= MAX_PASTE}
               onClick={() => setPasted(pasted + 1)}
-              className="cursor-pointer border-[1.5px] border-ink bg-mustard px-6 py-3 font-bold shadow-[4px_4px_0_#2b2117] transition enabled:hover:translate-x-0.5 enabled:hover:translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-50"
+              className="btn btn-primary"
             >
               沾漿糊，貼一張報紙（{pasted}/{MAX_PASTE}）
             </button>
-            <div className="mt-3 h-3 w-full max-w-xs border-[1.5px] border-ink bg-paper" aria-hidden="true">
-              <div className="h-full bg-vermilion transition-all" style={{ width: (pasted / MAX_PASTE) * 100 + '%' }} />
+            <div className="mt-4 h-1.5 w-full max-w-xs overflow-hidden rounded-full bg-line" aria-hidden="true">
+              <div className="h-full rounded-full bg-vermilion transition-all" style={{ width: (pasted / MAX_PASTE) * 100 + '%' }} />
             </div>
           </div>
         )}
@@ -161,18 +161,18 @@ export function HouseBuilder() {
               type="button"
               disabled={stage === 2 && pasted < MAX_PASTE}
               onClick={() => setStage(stage + 1)}
-              className="cursor-pointer border-[1.5px] border-ink bg-vermilion px-6 py-3 font-bold text-white shadow-[4px_4px_0_#2b2117] transition enabled:hover:translate-x-0.5 enabled:hover:translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-40"
+              className="btn btn-primary"
             >
               {stage === 1 ? '骨架紮好了，下一步' : stage === 2 ? '糊好了，去上色' : '完成作品'}
             </button>
           )}
           {stage === 4 && (
-            <button type="button" onClick={download} className="cursor-pointer border-[1.5px] border-ink bg-jade px-6 py-3 font-bold text-white shadow-[4px_4px_0_#2b2117]">
+            <button type="button" onClick={download} className="btn btn-primary">
               下載圖片（PNG）
             </button>
           )}
           {stage > 1 && (
-            <button type="button" onClick={reset} className="cursor-pointer border-[1.5px] border-ink bg-paper px-6 py-3 font-bold shadow-[4px_4px_0_#2b2117]">
+            <button type="button" onClick={reset} className="btn btn-ghost">
               重新開始
             </button>
           )}

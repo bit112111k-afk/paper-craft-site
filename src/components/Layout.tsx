@@ -18,15 +18,15 @@ export function Layout() {
 
   return (
     <div className="flex min-h-screen flex-col">
-      <header className="sticky top-0 z-40 border-b-[1.5px] border-ink bg-paper/90 backdrop-blur">
+      <header className="sticky top-0 z-40 border-b border-line bg-paper/80 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
-          <Link to="/" className="flex items-center gap-2.5">
-            <span className="grid h-9 w-9 place-items-center border-[1.5px] border-ink bg-vermilion font-serif-tc text-xl font-black text-white shadow-[2px_2px_0_#2b2117]">糊</span>
-            <span className="font-serif-tc hidden whitespace-nowrap text-lg font-black tracking-wide sm:inline">糊紙小宇宙</span>
+          <Link to="/" className="flex items-center gap-2 text-[15px] font-bold tracking-tight">
+            <span className="h-2.5 w-2.5 rounded-full bg-vermilion" aria-hidden="true" />
+            <span className="hidden whitespace-nowrap sm:inline">糊紙小宇宙</span>
           </Link>
-          <nav className="flex items-center gap-1 sm:gap-2" aria-label="主選單">
+          <nav className="flex items-center gap-1 sm:gap-3" aria-label="主選單">
             {nav.map((n) => (
-              <a key={n.href} href={n.href} className="whitespace-nowrap px-2 py-2 text-sm font-medium text-ink-soft transition hover:text-vermilion sm:px-3">
+              <a key={n.href} href={n.href} className="whitespace-nowrap px-2 py-2 text-sm text-ink-soft transition hover:text-ink sm:px-3">
                 {n.label}
               </a>
             ))}
@@ -36,10 +36,10 @@ export function Layout() {
       <main className="flex-1">
         <Outlet />
       </main>
-      <footer className="border-t-[1.5px] border-ink bg-ink text-paper">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-5 py-8 text-sm sm:flex-row">
-          <span className="opacity-80">糊紙小宇宙｜糊紙藝術介紹與美勞教學。影片版權屬各頻道所有。</span>
-          <MadeWithKuse className="!opacity-80" />
+      <footer className="border-t border-line">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-5 py-8 text-sm text-ink-soft sm:flex-row">
+          <span>糊紙小宇宙　糊紙藝術介紹與美勞教學。影片版權屬各頻道所有。</span>
+          <MadeWithKuse />
         </div>
       </footer>
     </div>
