@@ -7,6 +7,7 @@ const nav = [
   { label: '張徐展', href: '#artist' },
   { label: '影片', href: '#videos' },
   { label: '動手做', href: '#craft' },
+  { label: '小遊戲', href: '#game' },
 ];
 
 export function Layout() {
