@@ -1,0 +1,64 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Noto Sans TC', ui-sans-serif, system-ui, 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+  --font-serif: 'Noto Serif TC', 'Songti TC', 'PMingLiU', serif;
+  --color-paper: #f7f0e1;
+  --color-paper-deep: #efe3cb;
+  --color-kraft: #dcc8a0;
+  --color-ink: #2b2117;
+  --color-ink-soft: #6b5b49;
+  --color-vermilion: #d6402b;
+  --color-vermilion-dark: #b02e1c;
+  --color-indigo: #1f3a5f;
+  --color-mustard: #eaa92f;
+  --color-pink: #ee8fa6;
+  --color-jade: #2f8a73;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+body {
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  background-color: var(--color-paper);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .34 0 0 0 0 .2 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.75;
+}
+.font-serif-tc { font-family: var(--font-serif); }
+
+@layer components {
+/* 紙張感卡片 */
+.paper-card {
+  background: #fffaf0;
+  border: 1.5px solid var(--color-ink);
+  box-shadow: 5px 5px 0 var(--color-ink);
+}
+.paper-card-soft {
+  background: #fffaf0;
+  border: 1.5px solid rgba(43, 33, 23, 0.85);
+}
+.kraft-dots {
+  background-image: radial-gradient(rgba(43,33,23,.18) 1.2px, transparent 1.4px);
+  background-size: 16px 16px;
+}
+/* 撕紙邊緣 */
+.torn-bottom {
+  clip-path: polygon(0 0,100% 0,100% 94%,96% 97%,92% 94%,88% 98%,83% 95%,78% 98%,72% 94%,67% 97%,62% 95%,56% 98%,50% 94%,45% 97%,39% 95%,33% 98%,27% 94%,21% 97%,15% 95%,9% 98%,4% 95%,0 97%);
+}
+.torn-top {
+  clip-path: polygon(0 3%,4% 0,9% 3%,15% 0,21% 4%,27% 1%,33% 4%,39% 0,45% 3%,50% 0,56% 4%,62% 1%,67% 4%,72% 0,78% 3%,83% 0,88% 4%,92% 1%,96% 4%,100% 0,100% 100%,0 100%);
+}
+
+}
+
+@keyframes sway {
+  0%, 100% { transform: rotate(var(--r, 0deg)) translateY(0); }
+  50% { transform: rotate(calc(var(--r, 0deg) + 1.5deg)) translateY(-8px); }
+}
+.sway { animation: sway 7s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .sway { animation: none; }
+  html { scroll-behavior: auto; }
+}
+:focus-visible { outline: 3px solid var(--color-indigo); outline-offset: 3px; }
