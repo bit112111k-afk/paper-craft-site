@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { pasteRecipe, projects, safety } from '../../data/craft';
 import { YouTubeEmbed } from '../YouTubeEmbed';
 
@@ -6,6 +6,14 @@ const colorBg = { vermilion: 'bg-vermilion text-white', indigo: 'bg-indigo text-
 
 export function Craft() {
   const [id, setId] = useState(projects[0].id);
+  useEffect(() => {
+    const onSelect = (e: Event) => {
+      const next = (e as CustomEvent<string>).detail;
+      if (projects.some((x) => x.id === next)) setId(next);
+    };
+    window.addEventListener('select-project', onSelect);
+    return () => window.removeEventListener('select-project', onSelect);
+  }, []);
   const p = projects.find((x) => x.id === id) ?? projects[0];
   return (
     <section id="craft" className="border-t-[1.5px] border-ink bg-paper-deep">

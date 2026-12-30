@@ -1,4 +1,10 @@
 import { timeline, works } from '../../data/knowledge';
+import { YouTubeEmbed } from '../YouTubeEmbed';
+import { BatArt } from '../BatArt';
+
+function goCraft(id: string) {
+  window.dispatchEvent(new CustomEvent('select-project', { detail: id }));
+}
 
 export function Artist() {
   return (
@@ -39,14 +45,43 @@ export function Artist() {
         </div>
 
         <h3 className="font-serif-tc mt-20 text-2xl font-black">代表作品</h3>
-        <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <p className="mt-2 text-sm text-ink-soft">點縮圖即可在卡片內播放影片；每件作品都附一個「你也來試試」的教學連結。</p>
+        <ul className="mt-6 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
           {works.map((w) => (
             <li key={w.title} className="paper-card flex flex-col overflow-hidden">
-              <div className={'px-4 py-6 ' + w.color}>
+              {w.video ? (
+                <YouTubeEmbed id={w.video.id} title={w.title + '：' + w.video.label} />
+              ) : (
+                <div className="relative aspect-video w-full overflow-hidden bg-pink">
+                  <BatArt className="h-full w-full object-cover" />
+                  <span className="absolute bottom-2 right-2 bg-paper/90 px-2 py-0.5 text-[11px] font-bold">自繪示意圖</span>
+                </div>
+              )}
+              <div className={'px-4 py-4 ' + w.color}>
                 <h4 className="font-serif-tc text-2xl font-black">{w.title}</h4>
-                <p className="mt-1 text-xs opacity-90">{w.tag}</p>
+                <p className="mt-0.5 text-xs opacity-90">{w.tag}</p>
               </div>
-              <p className="flex-1 p-4 text-sm text-ink-soft">{w.text}</p>
+              <div className="flex flex-1 flex-col p-4">
+                <p className="text-sm text-ink-soft">{w.text}</p>
+                {w.video ? (
+                  <p className="mt-3 text-xs text-ink-soft">影片：{w.video.label}（{w.video.channel}）</p>
+                ) : (
+                  <p className="mt-3 text-xs text-ink-soft">此作品暫無可嵌入的公開影片，圖為依文字描述繪製的示意。</p>
+                )}
+                <div className="mt-auto pt-4">
+                  <div className="border-[1.5px] border-dashed border-ink bg-paper p-3">
+                    <p className="text-xs font-bold text-vermilion">你也來試試</p>
+                    <p className="mt-1 text-sm">{w.tryProject.text}</p>
+                    <a
+                      href="#craft"
+                      onClick={() => goCraft(w.tryProject.id)}
+                      className="mt-2 inline-block border-b-2 border-ink text-sm font-bold transition hover:text-vermilion"
+                    >
+                      看教學步驟 →
+                    </a>
+                  </div>
+                </div>
+              </div>
             </li>
           ))}
         </ul>
